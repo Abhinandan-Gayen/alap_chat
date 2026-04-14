@@ -623,9 +623,12 @@ void attechfile(BuildContext context, String myid, String otherid) {
 }
 
 Future<void> cameraopen(String myid, String otherid) async {
-  final XFile? photo = await getx.opencamera.pickImage(
-    source: ImageSource.camera,
-  );
+  final XFile? photo;
+  if (GetPlatform.isWindows) {
+    photo = await getx.picker.pickImage(source: ImageSource.gallery);
+  } else {
+    photo = await getx.picker.pickImage(source: ImageSource.camera);
+  }
 
   if (photo == null) {
     return;

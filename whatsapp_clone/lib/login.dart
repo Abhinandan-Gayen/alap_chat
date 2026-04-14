@@ -42,6 +42,7 @@ class _LoginState extends State<Login> {
 
   @override
   Widget build(BuildContext context) {
+    log("LOging");
     return Scaffold(
       backgroundColor: Colors.white,
       body: SingleChildScrollView(
@@ -72,7 +73,9 @@ class _LoginState extends State<Login> {
                           ],
                         ),
                         SizedBox(
-                          height: MediaQuery.of(context).size.height - 750,
+                          height: (MediaQuery.of(context).size.height - 750) > 0
+                              ? MediaQuery.of(context).size.height - 750
+                              : 0,
                         ),
 
                         Container(

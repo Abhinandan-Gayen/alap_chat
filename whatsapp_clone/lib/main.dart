@@ -6,15 +6,20 @@ import 'package:get/utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traychat/chatprofile.dart';
 import 'package:traychat/controller/singincontroler.dart';
+import 'package:traychat/firebase_options.dart';
 import 'package:traychat/login.dart' hide getx;
 import 'package:traychat/navigationpage.dart';
+import 'package:traychat/splachscreen/screeen/screen.dart';
 import 'package:traychat/test.dart';
 
 import 'controller/statuscontroller.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await Firebase.initializeApp();
+  
+   await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   Get.put(Getx());
   Get.lazyPut(() => Statuscontroller());
   runApp(MyWidget());
@@ -45,8 +50,8 @@ class _MyWidgetState extends State<MyWidget> {
   @override
   Widget build(BuildContext context) {
     return GetMaterialApp(
-      // home: CartScreen(),
-      home: getx.privay.value ? Navigationpage() : Login(),
+      home: SplashScreen(),
+     
       debugShowCheckedModeBanner: false,
     );
   }
