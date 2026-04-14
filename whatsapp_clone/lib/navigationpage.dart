@@ -45,10 +45,11 @@ class _NavigationpageState extends State<Navigationpage> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: pagecall[index],
-      bottomNavigationBar: BottomNavigationBar(
+      bottomNavigationBar: AnimatedNotchBottomBar(
+
+        currentIndex: index,
         onTap: (value) {
-          setState(() {});
-          index = value;
+          setState(() {index = value;});
         },
         items: [
           BottomNavigationBarItem(icon: Icon(Icons.chat), label: 'chat'),

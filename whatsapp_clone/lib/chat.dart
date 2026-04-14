@@ -349,7 +349,9 @@ class _ChatState extends State<Chat> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 10.0),
                                     child: Text(
-                                      chat.formattedTime.value,
+                                      chat.formattedTime.value.tr
+                                          .split(',')
+                                          .last,
                                       style: TextStyle(fontSize: 10),
                                       textAlign: TextAlign.right,
                                     ),
@@ -429,6 +431,7 @@ class _ChatState extends State<Chat> {
                                   )
                                 : TextFormField(
                                     controller: sendsms,
+                                    focusNode: focusNode,
 
                                     decoration: const InputDecoration(
                                       hintText: "Message",
@@ -484,6 +487,7 @@ class _ChatState extends State<Chat> {
                               );
                               sendsms.clear();
                               chat.chat.value = false;
+                              focusNode.requestFocus();
                             },
                             child: Icon(
                               Icons.send,
