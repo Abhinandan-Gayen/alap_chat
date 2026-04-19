@@ -5,8 +5,8 @@ import 'package:traychat/calls.dart';
 import 'package:traychat/chatprofile.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:traychat/profile/screen/profile.dart';
-import 'package:traychat/recentchat.dart';
-import 'package:traychat/status.dart';
+import 'package:traychat/screen/bottomNavigation%204%20Screen/recentchat.dart';
+import 'package:traychat/screen/bottomNavigation%204%20Screen/status.dart';
 
 class Navigationpage extends StatefulWidget {
   const Navigationpage({super.key});
@@ -20,7 +20,7 @@ class _NavigationpageState extends State<Navigationpage> {
 
   int index = 0;
 
-  final List pages = [Recentchat(), Status(), Calls(), AlapProfileScreen()];
+  final List pages = [HomeAllChatScreen(), Status(), Calls(), AlapProfileScreen()];
 
   Future<void> setname() async {
     final sp = await SharedPreferences.getInstance();

@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traychat/chatprofile.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:traychat/screen/widget/custombottomNavigationBar.dart';
-import 'package:traychat/recentchat.dart';
+import 'package:traychat/screen/bottomNavigation%204%20Screen/recentchat.dart';
 
 Getx getx = Get.find<Getx>();
 final _from = GlobalKey<FormState>();
