@@ -22,9 +22,8 @@ class _RecentchatState extends State<Recentchat> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
+      backgroundColor: Colors.white,
       appBar: AppBar(
-        // ignore: deprecated_member_use
-        // backgroundColor: Color(0xff7349EF).withOpacity(0.3),
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
         centerTitle: true,
@@ -33,12 +32,11 @@ class _RecentchatState extends State<Recentchat> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Image.asset(
-              "assest/applogo.png",
-              width: 50,
-              height: 60,
+              "assest/logo.png",
+              width: 80,
+              height: 80,
               fit: BoxFit.cover,
             ),
-            SizedBox(width: 8),
             Text("ALAP", style: TextStyle(color: Colors.white, fontSize: 30)),
           ],
         ),
@@ -71,7 +69,7 @@ class _RecentchatState extends State<Recentchat> {
         ],
         bottom: AppBar(
           backgroundColor: Colors.transparent,
-          title: Text("Recent Chat", style: TextStyle(color: Colors.white)),
+          title: Text("Recent Chat"),
         ),
         // bottom: AppBar(
         //   backgroundColor: Colors.transparent,
@@ -99,109 +97,99 @@ class _RecentchatState extends State<Recentchat> {
         //   ),
         // ),
       ),
-      body: Container(
-        padding: EdgeInsets.symmetric(horizontal: 20),
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assest/background.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: Column(
-          children: [
-            SizedBox(height: 5),
+      body: Column(
+        children: [
+          SizedBox(height: 5),
 
-            Expanded(
-              child: StreamBuilder<QuerySnapshot>(
-                stream: chat.recentprofile(),
-                builder: (context, snapshot) {
-                  if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                    return Center(child: Text("No Chats Found"));
-                  }
+          Expanded(
+            child: StreamBuilder<QuerySnapshot>(
+              stream: chat.recentprofile(),
+              builder: (context, snapshot) {
+                if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                  return Center(child: Text("No Chats Found"));
+                }
 
-                  final docs = snapshot.data!.docs;
+                final docs = snapshot.data!.docs;
 
-                  return ListView.builder(
-                    itemCount: docs.length,
-                    itemBuilder: (context, index) {
-                      var data = docs[index].data() as Map<String, dynamic>;
-                      String ui = data['receiver'];
-                      List<String> madhab = ui.split('_');
-                      String finaldata = "";
-                      if (getx.username.value == madhab[0]) {
-                        finaldata = madhab[1];
-                      } else if (getx.username.value == madhab[1]) {
-                        finaldata = madhab[0];
-                      }
-                      if (finaldata.isEmpty) {
-                        return Text("");
-                      }
+                return ListView.builder(
+                  itemCount: docs.length,
+                  itemBuilder: (context, index) {
+                    var data = docs[index].data() as Map<String, dynamic>;
+                    String ui = data['receiver'];
+                    List<String> madhab = ui.split('_');
+                    String finaldata = "";
+                    if (getx.username.value == madhab[0]) {
+                      finaldata = madhab[1];
+                    } else if (getx.username.value == madhab[1]) {
+                      finaldata = madhab[0];
+                    }
+                    if (finaldata.isEmpty) {
+                      return Text("");
+                    }
 
-                      return InkWell(
-                        onTap: () {
-                          Get.to(
-                            () => Chat(
-                              profileicon: finaldata[0],
-                              myid: getx.username.value,
-                              otherUserId: finaldata,
-                            ),
-                          );
-                        },
-                        child: Container(
-                          padding: EdgeInsets.all(5),
-                          decoration: BoxDecoration(
-                            color: Color.fromARGB(255, 175, 160, 249),
-                            borderRadius: BorderRadius.only(
-                              topLeft: Radius.circular(20),
-                              topRight: Radius.circular(20),
-                              bottomRight: Radius.circular(20),
+                    return InkWell(
+                      onTap: () {
+                        Get.to(
+                          () => Chat(
+                            profileicon: finaldata[0],
+                            myid: getx.username.value,
+                            otherUserId: finaldata,
+                          ),
+                        );
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(5),
+                        decoration: BoxDecoration(
+                          color: Color.fromARGB(255, 175, 160, 249),
+                          borderRadius: BorderRadius.only(
+                            topLeft: Radius.circular(20),
+                            topRight: Radius.circular(20),
+                            bottomRight: Radius.circular(20),
+                          ),
+                        ),
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            radius: 25,
+                            child: Text(
+                              finaldata[0],
+                              style: TextStyle(fontSize: 25),
                             ),
                           ),
-                          child: ListTile(
-                            leading: CircleAvatar(
-                              radius: 25,
-                              child: Text(
-                                finaldata[0],
-                                style: TextStyle(fontSize: 25),
-                              ),
-                            ),
-                            title: Text(
-                              finaldata,
-                              style: TextStyle(
-                                fontWeight: FontWeight.bold,
-                                color: Color.fromARGB(255, 46, 19, 86),
-                                fontSize: 20,
-                              ),
+                          title: Text(
+                            finaldata,
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Color.fromARGB(255, 46, 19, 86),
+                              fontSize: 20,
                             ),
                           ),
                         ),
-                      );
-                    },
-                  );
-                },
-              ),
+                      ),
+                    );
+                  },
+                );
+              },
             ),
-          ],
+          ),
+        ],
+      ),
+      floatingActionButton: GestureDetector(
+        onTap: () {
+          Get.to(() => Chatprofile());
+        },
+        child: Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            image: DecorationImage(
+              image: AssetImage("assest/background.png"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: Icon(Icons.add_comment, color: Colors.white, size: 30),
         ),
       ),
-
-      // floatingActionButton: GestureDetector(
-      //   onTap: () {
-      //     Get.to(() => Chatprofile());
-      //   },
-      //   child: Container(
-      //     width: 50,
-      //     height: 50,
-      //     decoration: BoxDecoration(
-      //       borderRadius: BorderRadius.circular(10),
-      //       image: DecorationImage(
-      //         image: AssetImage("assest/background.png"),
-      //         fit: BoxFit.cover,
-      //       ),
-      //     ),
-      //     child: Icon(Icons.add_comment, color: Colors.white, size: 30),
-      //   ),
-      // ),
     );
   }
 }

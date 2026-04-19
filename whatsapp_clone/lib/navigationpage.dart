@@ -44,35 +44,7 @@ class _NavigationpageState extends State<Navigationpage> {
     return Scaffold(
       extendBody: true,
       backgroundColor: Colors.white,
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assest/background.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: pages[index],
-      ),
-
-      floatingActionButton: index == 0
-          ? GestureDetector(
-              onTap: () {
-                Get.to(() => Chatprofile());
-              },
-              child: Container(
-                width: 50,
-                height: 50,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(10),
-                  image: DecorationImage(
-                    image: AssetImage("assest/background.png"),
-                    fit: BoxFit.cover,
-                  ),
-                ),
-                child: Icon(Icons.add_comment, color: Colors.white, size: 30),
-              ),
-            )
-          : null,
+      body: pages[index],
 
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
