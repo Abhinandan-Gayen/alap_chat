@@ -9,7 +9,7 @@ import 'package:traychat/chat.dart';
 import 'package:traychat/controller/chatcontroller.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:traychat/controller/statuscontroller.dart';
-import 'package:traychat/mystatus/screen/mystoryplay.dart';
+import 'package:traychat/screen/mystatus/screen/mystoryplay.dart';
 import 'package:traychat/story/story.dart';
 
 class Mystatus extends StatefulWidget {

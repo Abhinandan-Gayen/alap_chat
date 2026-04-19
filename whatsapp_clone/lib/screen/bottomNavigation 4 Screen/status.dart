@@ -2,10 +2,10 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:traychat/controller/singincontroler.dart';
-import 'package:traychat/mystatus/screen/mystatus.dart';
+import 'package:traychat/screen/mystatus/screen/mystatus.dart';
 import 'package:traychat/story/story.dart';
 
-import 'controller/statuscontroller.dart';
+import '../../controller/statuscontroller.dart';
 
 class Status extends StatefulWidget {
   const Status({super.key});

@@ -8,14 +8,14 @@ import 'package:traychat/controller/chatcontroller.dart';
 import 'package:traychat/login.dart' hide getx;
 import 'package:traychat/screen/setting/ui/setting.dart';
 
-class Recentchat extends StatefulWidget {
-  const Recentchat({super.key});
+class HomeAllChatScreen extends StatefulWidget {
+  const HomeAllChatScreen({super.key});
 
   @override
-  State<Recentchat> createState() => _RecentchatState();
+  State<HomeAllChatScreen> createState() => _HomeAllChatScreenState();
 }
 
-class _RecentchatState extends State<Recentchat> {
+class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
   final Chatcontroller chat = Get.put(Chatcontroller());
 
   @override
