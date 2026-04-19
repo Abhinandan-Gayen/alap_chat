@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,6 +19,7 @@ class HomeAllChatScreen extends StatefulWidget {
 
 class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
   final Chatcontroller chat = Get.put(Chatcontroller());
+  TextEditingController search = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -71,6 +74,10 @@ class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
               children: [
                 Expanded(
                   child: TextFormField(
+                    controller: search,
+                    onChanged: (value) {
+                      chat.search(value);
+                    },
                     decoration: InputDecoration(
                       fillColor: const Color.fromARGB(254, 215, 212, 212),
                       filled: true,
@@ -127,55 +134,71 @@ class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
                   if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
                     return Center(child: Text("No Chats Found"));
                   }
-
-                  final docs = snapshot.data!.docs;
-
-                  return ListView.builder(
-                    itemCount: docs.length,
-
-                    itemBuilder: (context, index) {
-                      var data = docs[index].data() as Map<String, dynamic>;
+                  return Obx(() {
+                    final docs = snapshot.data!.docs;
+                    final filteredDocs = docs.where((doc) {
+                      var data = doc.data() as Map<String, dynamic>;
                       String ui = data['receiver'];
                       List<String> madhab = ui.split('_');
+
                       String finaldata = "";
                       if (getx.username.value == madhab[0]) {
                         finaldata = madhab[1];
                       } else if (getx.username.value == madhab[1]) {
                         finaldata = madhab[0];
                       }
-                      if (finaldata.isEmpty) {
-                        return Text("");
-                      }
 
-                      return InkWell(
-                        onTap: () {
-                          Get.to(
-                            () => Chat(
-                              profileicon: finaldata[0],
-                              myid: getx.username.value,
-                              otherUserId: finaldata,
+                      return finaldata.toLowerCase().contains(chat.searchvalue);
+                    }).toList();
+
+                    return ListView.builder(
+                      itemCount: filteredDocs.length,
+
+                      itemBuilder: (context, index) {
+                        var data =
+                            filteredDocs[index].data() as Map<String, dynamic>;
+                        String ui = data['receiver'];
+                        List<String> madhab = ui.split('_');
+                        String finaldata = "";
+                        if (getx.username.value == madhab[0]) {
+                          finaldata = madhab[1];
+                        } else if (getx.username.value == madhab[1]) {
+                          finaldata = madhab[0];
+                        }
+                        if (finaldata.isEmpty) {
+                          return Text("");
+                        }
+
+                        return InkWell(
+                          onTap: () {
+                            Get.to(
+                              () => Chat(
+                                profileicon: finaldata[0],
+                                myid: getx.username.value,
+                                otherUserId: finaldata,
+                              ),
+                            );
+                          },
+                          child: ListTile(
+                            leading: CircleAvatar(
+                              radius: 25,
+                              child: Text(
+                                finaldata[0],
+                                style: TextStyle(fontSize: 25),
+                              ),
                             ),
-                          );
-                        },
-                        child: ListTile(
-                          leading: CircleAvatar(
-                            radius: 25,
-                            child: Text(
-                              finaldata[0],
-                              style: TextStyle(fontSize: 25),
+                            title: Text(
+                              finaldata,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 20,
+                              ),
                             ),
                           ),
-                          title: Text(
-                            finaldata,
-                            style: TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 20,
-                            ),
-                          ),
-                        ),
-                      );
-                    },
-                  );
+                        );
+                      },
+                    );
+                  });
                 },
               ),
             ),
@@ -185,6 +208,8 @@ class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.green,
         onPressed: () {
+          chat.searchvalue.value = "";
+          search.text = "";
           Get.to(() => Chatprofile());
         },
         child: Icon(Icons.add_comment, color: Colors.white, size: 30),
