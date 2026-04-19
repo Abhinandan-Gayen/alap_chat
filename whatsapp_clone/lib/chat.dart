@@ -8,7 +8,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:traychat/chatimageshow.dart';
-import 'package:traychat/chatprofile.dart';
+import 'package:traychat/new_chat_screen.dart';
 import 'package:traychat/controller/chatcontroller.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
@@ -17,6 +17,7 @@ import 'package:traychat/galleryacess.dart';
 import 'package:traychat/screen/contact/ui/catactnumber.dart';
 import 'package:traychat/screen/location/ui/location.dart';
 import 'package:traychat/screen/viewmessagecontact/ui/contectview.dart';
+import 'package:traychat/signup.dart';
 
 class Chat extends StatefulWidget {
   final String myid;

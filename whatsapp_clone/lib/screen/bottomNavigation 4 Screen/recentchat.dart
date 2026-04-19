@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traychat/chat.dart';
-import 'package:traychat/chatprofile.dart';
+import 'package:traychat/new_chat_screen.dart';
 import 'package:traychat/controller/chatcontroller.dart';
-import 'package:traychat/login.dart' hide getx;
+import 'package:traychat/login.dart';
 import 'package:traychat/screen/setting/ui/setting.dart';
 
 class HomeAllChatScreen extends StatefulWidget {
@@ -185,7 +185,7 @@ class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
       floatingActionButton: FloatingActionButton(
         backgroundColor: Colors.green,
         onPressed: () {
-          Get.to(() => Chatprofile());
+          Get.to(() => NewChatScreen());
         },
         child: Icon(Icons.add_comment, color: Colors.white, size: 30),
       ),

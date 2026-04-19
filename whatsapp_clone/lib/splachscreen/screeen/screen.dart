@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:traychat/chatprofile.dart';
-import 'package:traychat/login.dart' hide getx;
+import 'package:traychat/new_chat_screen.dart';
+import 'package:traychat/login.dart';
 import 'package:traychat/screen/widget/custombottomNavigationBar.dart';
 
 class SplashScreen extends StatefulWidget {

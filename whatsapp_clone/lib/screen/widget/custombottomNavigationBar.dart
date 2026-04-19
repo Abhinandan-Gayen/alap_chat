@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traychat/calls.dart';
-import 'package:traychat/chatprofile.dart';
+import 'package:traychat/new_chat_screen.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:traychat/profile/screen/profile.dart';
 import 'package:traychat/screen/bottomNavigation%204%20Screen/recentchat.dart';
