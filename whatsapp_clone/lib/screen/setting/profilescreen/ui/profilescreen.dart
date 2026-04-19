@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:traychat/chatprofile.dart';
+import 'package:traychat/new_chat_screen.dart';
+import 'package:traychat/signup.dart';
 
 class Profilescreen extends StatefulWidget {
   const Profilescreen({super.key});
