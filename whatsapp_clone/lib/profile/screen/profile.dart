@@ -1,9 +1,15 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
-class AlapProfileScreen extends StatelessWidget {
+class AlapProfileScreen extends StatefulWidget {
   const AlapProfileScreen({super.key});
 
+  @override
+  State<AlapProfileScreen> createState() => _AlapProfileScreenState();
+}
+
+class _AlapProfileScreenState extends State<AlapProfileScreen> {
+  
   @override
   Widget build(BuildContext context) {
     return Scaffold(
