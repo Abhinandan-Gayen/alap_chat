@@ -22,7 +22,6 @@ class _RecentchatState extends State<Recentchat> {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: Colors.white,
       appBar: AppBar(
         // ignore: deprecated_member_use
         // backgroundColor: Color(0xff7349EF).withOpacity(0.3),
@@ -185,23 +184,24 @@ class _RecentchatState extends State<Recentchat> {
           ],
         ),
       ),
-      floatingActionButton: GestureDetector(
-        onTap: () {
-          Get.to(() => Chatprofile());
-        },
-        child: Container(
-          width: 50,
-          height: 50,
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            image: DecorationImage(
-              image: AssetImage("assest/background.png"),
-              fit: BoxFit.cover,
-            ),
-          ),
-          child: Icon(Icons.add_comment, color: Colors.white, size: 30),
-        ),
-      ),
+
+      // floatingActionButton: GestureDetector(
+      //   onTap: () {
+      //     Get.to(() => Chatprofile());
+      //   },
+      //   child: Container(
+      //     width: 50,
+      //     height: 50,
+      //     decoration: BoxDecoration(
+      //       borderRadius: BorderRadius.circular(10),
+      //       image: DecorationImage(
+      //         image: AssetImage("assest/background.png"),
+      //         fit: BoxFit.cover,
+      //       ),
+      //     ),
+      //     child: Icon(Icons.add_comment, color: Colors.white, size: 30),
+      //   ),
+      // ),
     );
   }
 }

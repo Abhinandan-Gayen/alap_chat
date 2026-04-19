@@ -7,6 +7,7 @@ class AlapProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       body: Container(
         decoration: BoxDecoration(
           image: DecorationImage(
@@ -14,20 +15,18 @@ class AlapProfileScreen extends StatelessWidget {
             fit: BoxFit.cover,
           ),
         ),
-        child: SingleChildScrollView(
-          child: SafeArea(
-            child: Column(
-              children: [
-                _buildAppBar(),
+        child: SafeArea(
+          child: Column(
+            children: [
+              _buildAppBar(),
 
-                _buildProfileHeader(),
-                const SizedBox(height: 20),
-                _buildMenuOptions(),
+              _buildProfileHeader(),
+              const SizedBox(height: 20),
+              _buildMenuOptions(),
 
-                _buildLogOutButton(),
-                const SizedBox(height: 20),
-              ],
-            ),
+              _buildLogOutButton(),
+              const SizedBox(height: 20),
+            ],
           ),
         ),
       ),

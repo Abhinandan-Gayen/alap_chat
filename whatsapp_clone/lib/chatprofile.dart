@@ -41,114 +41,105 @@ class _ChatprofileState extends State<Chatprofile> {
   Widget build(BuildContext context) {
     final FirebaseFirestore _firestore = FirebaseFirestore.instance;
     return Scaffold(
-      appBar: AppBar(
-        automaticallyImplyLeading: false,
-        leading: IconButton(
-          onPressed: () {
-            Get.back();
-          },
-          icon: Icon(Icons.arrow_back),
+      body: Container(
+        padding: EdgeInsets.only(top: 30),
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assest/background.png"),
+            fit: BoxFit.cover,
+          ),
         ),
-        title: Text("New Chat"),
-        // actions: [
-        //   Padding(
-        //     padding: const EdgeInsets.only(right: 10.0),
-        //     child: PopupMenuButton(
-        //       onSelected: (value) {
-        //         if (value == "Logout") {
-        //           setlogin();
-        //           getx.singin.value = true;
-        //           Get.offAll(() => Login());
-        //         }
-        //       },
-        //       itemBuilder: (BuildContext context) => [
-        //         PopupMenuItem(value: "share", child: Text("Share")),
-        //         PopupMenuItem(value: 'Setting', child: Text("Setting")),
-        //         PopupMenuItem(value: 'Logout', child: Text("Logout")),
-        //       ],
-        //     ),
-        //   ),
-        // ],
-      ),
-      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: Column(
             children: [
-              Container(
-                padding: EdgeInsets.symmetric(horizontal: 10),
-                height: 50,
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(254, 215, 212, 212),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Row(
-                  spacing: 8,
-                  children: [
-                    Icon(Icons.search),
-                    Text("Search", style: TextStyle(fontSize: 18)),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.only(top: 10.0),
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 10.0),
-                  child: StreamBuilder<QuerySnapshot>(
-                    stream: _firestore.collection('users').snapshots(),
-                    builder: (context, snapshot) {
-                      if (!snapshot.hasData) {
-                        return Center(child: CircularProgressIndicator());
-                      }
-                      final users = snapshot.data!.docs
-                          .where((doc) => doc['uid'] != getx.username.value)
-                          .toList();
-
-                      return ListView.builder(
-                        shrinkWrap: true,
-                        itemCount: users.length,
-                        itemBuilder: (context, index) {
-                          final user = users[index];
-
-                          return InkWell(
-                            onTap: () {
-                              Get.off(
-                                Chat(
-                                  profileicon: user['uid'][0],
-                                  myid: getx.username.value,
-                                  otherUserId: user['uid'],
-                                ),
-                              );
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 5.0,
-                              ),
-                              child: Row(
-                                children: [
-                                  CircleAvatar(
-                                    radius: 25,
-                                    child: Text(
-                                      user['uid'][0],
-                                      style: TextStyle(fontSize: 25),
-                                    ),
-                                  ),
-                                  SizedBox(width: 10),
-                                  Text(
-                                    user['uid'],
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          );
-                        },
-                      );
+              Row(
+                spacing: 5,
+                children: [
+                  IconButton(
+                    onPressed: () {
+                      Get.back();
                     },
+                    icon: Icon(Icons.arrow_back, color: Colors.white, size: 35),
                   ),
+                  Text(
+                    "New Chat",
+                    style: TextStyle(color: Colors.white, fontSize: 25),
+                  ),
+                ],
+              ),
+              // Container(
+              //   margin: EdgeInsets.only(top: 10),
+              //   padding: EdgeInsets.symmetric(horizontal: 10),
+              //   height: 50,
+              //   decoration: BoxDecoration(
+              //     color: const Color.fromARGB(254, 215, 212, 212),
+              //     borderRadius: BorderRadius.circular(20),
+              //   ),
+              //   child: Row(
+              //     spacing: 8,
+              //     children: [
+              //       Icon(Icons.search),
+              //       Text("Search", style: TextStyle(fontSize: 18)),
+              //     ],
+              //   ),
+              // ),
+              TextFormField(),
+              Expanded(
+                child: StreamBuilder<QuerySnapshot>(
+                  stream: _firestore.collection('users').snapshots(),
+                  builder: (context, snapshot) {
+                    if (!snapshot.hasData) {
+                      return Center(child: CircularProgressIndicator());
+                    }
+                    final users = snapshot.data!.docs
+                        .where((doc) => doc['uid'] != getx.username.value)
+                        .toList();
+
+                    return ListView.builder(
+                      padding: EdgeInsets.only(top: 10),
+                      shrinkWrap: true,
+                      itemCount: users.length,
+                      itemBuilder: (context, index) {
+                        final user = users[index];
+
+                        return InkWell(
+                          onTap: () {
+                            Get.off(
+                              Chat(
+                                profileicon: user['uid'][0],
+                                myid: getx.username.value,
+                                otherUserId: user['uid'],
+                              ),
+                            );
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 5.0),
+                            child: Row(
+                              children: [
+                                CircleAvatar(
+                                  radius: 25,
+                                  child: Text(
+                                    user['uid'][0],
+                                    style: TextStyle(fontSize: 25),
+                                  ),
+                                ),
+                                SizedBox(width: 10),
+                                Text(
+                                  user['uid'],
+                                  style: TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
                 ),
               ),
             ],

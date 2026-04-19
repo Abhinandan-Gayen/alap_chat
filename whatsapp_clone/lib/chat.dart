@@ -147,8 +147,8 @@ class _ChatState extends State<Chat> {
                                       ? Color(0xff9455F8)
                                       : Colors.white,
                                   borderRadius: BorderRadius.only(
-                                    topLeft: Radius.circular(10),
-                                    bottomLeft: Radius.circular(10),
+                                    topLeft: Radius.circular(15),
+                                    bottomLeft: Radius.circular(15),
                                     topRight: Radius.circular(30),
                                   ),
                                 ),

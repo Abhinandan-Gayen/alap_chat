@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traychat/calls.dart';
+import 'package:traychat/chatprofile.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:traychat/profile/screen/profile.dart';
 import 'package:traychat/recentchat.dart';
@@ -41,13 +42,47 @@ class _NavigationpageState extends State<Navigationpage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBody: true,
       backgroundColor: Colors.white,
-      body: pages[index],
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assest/background.png"),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: pages[index],
+      ),
+
+      floatingActionButton: index == 0
+          ? GestureDetector(
+              onTap: () {
+                Get.to(() => Chatprofile());
+              },
+              child: Container(
+                width: 50,
+                height: 50,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  image: DecorationImage(
+                    image: AssetImage("assest/background.png"),
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                child: Icon(Icons.add_comment, color: Colors.white, size: 30),
+              ),
+            )
+          : null,
 
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: const BoxDecoration(
-          color: Colors.white,
+          // image: DecorationImage(
+          //   image: AssetImage("assest/background.png"),
+          //   fit: BoxFit.cover,
+          // ),
+          color: Colors.transparent,
+
           boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 8)],
         ),
         child: Row(
@@ -76,12 +111,10 @@ class _NavigationpageState extends State<Navigationpage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 15),
             decoration: BoxDecoration(
               color: isSelected
-                  ? Colors
-                        .grey
-                        .shade200 // halka background
+                  ? const Color(0xffD9FDD3) // halka background
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(20),
             ),
@@ -95,7 +128,7 @@ class _NavigationpageState extends State<Navigationpage> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-              color: isSelected ? Colors.black : Colors.grey,
+              color: isSelected ? Colors.white : Colors.grey,
             ),
           ),
         ],
