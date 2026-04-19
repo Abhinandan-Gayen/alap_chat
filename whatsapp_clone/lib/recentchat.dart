@@ -1,4 +1,3 @@
-
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,16 +21,37 @@ class _RecentchatState extends State<Recentchat> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       backgroundColor: Colors.white,
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        // ignore: deprecated_member_use
+        // backgroundColor: Color(0xff7349EF).withOpacity(0.3),
+        backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
-        // leading: Text(""),
-        title: Text("ALAP"),
+        centerTitle: true,
+
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Image.asset(
+              "assest/applogo.png",
+              width: 50,
+              height: 60,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(width: 8),
+            Text("ALAP", style: TextStyle(color: Colors.white, fontSize: 30)),
+          ],
+        ),
         actions: [
           Padding(
             padding: const EdgeInsets.only(right: 10.0),
             child: PopupMenuButton(
+              icon: Icon(
+                Icons.more_vert_outlined,
+                color: Colors.white,
+                size: 30,
+              ),
               onSelected: (value) {
                 if (value == "Logout") {
                   showDialog(
@@ -50,101 +70,137 @@ class _RecentchatState extends State<Recentchat> {
             ),
           ),
         ],
+        bottom: AppBar(
+          backgroundColor: Colors.transparent,
+          title: Text("Recent Chat", style: TextStyle(color: Colors.white)),
+        ),
+        // bottom: AppBar(
+        //   backgroundColor: Colors.transparent,
+        //   title: Container(
+        //     padding: EdgeInsets.symmetric(horizontal: 10),
+        //     height: 50,
+        //     decoration: BoxDecoration(
+        //       color: Color(0xffF5F5F2),
+        //       borderRadius: BorderRadius.circular(20),
+        //     ),
+        //     child: Row(
+        //       spacing: 8,
+        //       children: [
+        //         Expanded(
+        //           child: TextFormField(
+        //             decoration: InputDecoration(
+        //               prefixIcon: Icon(Icons.search),
+        //               border: InputBorder.none,
+        //               hintText: "Search",
+        //             ),
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
       ),
-      body: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 10),
-              height: 50,
-              decoration: BoxDecoration(
-                color: Color(0xffF5F5F2),
-                borderRadius: BorderRadius.circular(20),
-              ),
-              child: Row(
-                spacing: 8,
-                children: [
-                  Expanded(
-                    child: TextFormField(
-                      decoration: InputDecoration(
-                        prefixIcon: Icon(Icons.search),
-                        border: InputBorder.none,
-                        hintText: "Search",
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+      body: Container(
+        padding: EdgeInsets.symmetric(horizontal: 20),
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assest/background.png"),
+            fit: BoxFit.cover,
           ),
-          SizedBox(height: 8),
-          Expanded(
-            child: StreamBuilder<QuerySnapshot>(
-              stream: chat.recentprofile(),
-              builder: (context, snapshot) {
-                if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
-                  return Center(child: Text("No Chats Found"));
-                }
+        ),
+        child: Column(
+          children: [
+            SizedBox(height: 5),
 
-                final docs = snapshot.data!.docs;
+            Expanded(
+              child: StreamBuilder<QuerySnapshot>(
+                stream: chat.recentprofile(),
+                builder: (context, snapshot) {
+                  if (!snapshot.hasData || snapshot.data!.docs.isEmpty) {
+                    return Center(child: Text("No Chats Found"));
+                  }
 
-                return ListView.builder(
-                  itemCount: docs.length,
-                  itemBuilder: (context, index) {
-                    var data = docs[index].data() as Map<String, dynamic>;
-                    String ui = data['receiver'];
-                    List<String> madhab = ui.split('_');
-                    String finaldata = "";
-                    if (getx.username.value == madhab[0]) {
-                      finaldata = madhab[1];
-                    } else if (getx.username.value == madhab[1]) {
-                      finaldata = madhab[0];
-                    }
-                    if (finaldata.isEmpty) {
-                      return Text("");
-                    }
+                  final docs = snapshot.data!.docs;
 
-                    return InkWell(
-                      onTap: () {
-                        Get.to(
-                          () => Chat(
-                            profileicon: finaldata[0],
-                            myid: getx.username.value,
-                            otherUserId: finaldata,
+                  return ListView.builder(
+                    itemCount: docs.length,
+                    itemBuilder: (context, index) {
+                      var data = docs[index].data() as Map<String, dynamic>;
+                      String ui = data['receiver'];
+                      List<String> madhab = ui.split('_');
+                      String finaldata = "";
+                      if (getx.username.value == madhab[0]) {
+                        finaldata = madhab[1];
+                      } else if (getx.username.value == madhab[1]) {
+                        finaldata = madhab[0];
+                      }
+                      if (finaldata.isEmpty) {
+                        return Text("");
+                      }
+
+                      return InkWell(
+                        onTap: () {
+                          Get.to(
+                            () => Chat(
+                              profileicon: finaldata[0],
+                              myid: getx.username.value,
+                              otherUserId: finaldata,
+                            ),
+                          );
+                        },
+                        child: Container(
+                          padding: EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            color: Color.fromARGB(255, 175, 160, 249),
+                            borderRadius: BorderRadius.only(
+                              topLeft: Radius.circular(20),
+                              topRight: Radius.circular(20),
+                              bottomRight: Radius.circular(20),
+                            ),
                           ),
-                        );
-                      },
-                      child: ListTile(
-                        leading: CircleAvatar(
-                          radius: 25,
-                          child: Text(
-                            finaldata[0],
-                            style: TextStyle(fontSize: 25),
+                          child: ListTile(
+                            leading: CircleAvatar(
+                              radius: 25,
+                              child: Text(
+                                finaldata[0],
+                                style: TextStyle(fontSize: 25),
+                              ),
+                            ),
+                            title: Text(
+                              finaldata,
+                              style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                color: Color.fromARGB(255, 46, 19, 86),
+                                fontSize: 20,
+                              ),
+                            ),
                           ),
                         ),
-                        title: Text(
-                          finaldata,
-                          style: TextStyle(
-                            fontWeight: FontWeight.bold,
-                            fontSize: 20,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
+                      );
+                    },
+                  );
+                },
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: Colors.green,
-        onPressed: () {
+      floatingActionButton: GestureDetector(
+        onTap: () {
           Get.to(() => Chatprofile());
         },
-        child: Icon(Icons.add_comment, color: Colors.white, size: 30),
+        child: Container(
+          width: 50,
+          height: 50,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(10),
+            image: DecorationImage(
+              image: AssetImage("assest/background.png"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: Icon(Icons.add_comment, color: Colors.white, size: 30),
+        ),
       ),
     );
   }

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:image_picker/image_picker.dart';
@@ -57,17 +58,38 @@ class Getx extends GetxController {
       final snapshot = await docRef.get();
 
       if (!snapshot.exists) {
-        Get.snackbar('Error', 'User not found');
+        Get.snackbar(
+          duration: Duration(seconds: 1),
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+          icon: Icon(Icons.error_outline, color: Colors.white, size: 30),
+          'Error',
+          'User not found',
+        );
         return;
       }
 
       final data = snapshot.data()!;
       if (data['password'] != password) {
-        Get.snackbar('Error', 'Wrong password');
+        Get.snackbar(
+          duration: Duration(seconds: 1),
+          backgroundColor: Colors.green,
+          colorText: Colors.white,
+          icon: Icon(Icons.error_outline, color: Colors.white, size: 30),
+          "Error",
+          "Wrong password",
+        );
         return;
       }
 
-      Get.snackbar('Success', 'Login Successful');
+      Get.snackbar(
+        duration: Duration(seconds: 1),
+        backgroundColor: Colors.green,
+        colorText: Colors.white,
+        // icon: Icon(Icons.right, color: Colors.white, size: 30),
+        'Success',
+        'Login Successful',
+      );
 
       loginUsername(data['uid']);
       loginPhone(uid);

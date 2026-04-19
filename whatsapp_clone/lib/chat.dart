@@ -48,9 +48,17 @@ class _ChatState extends State<Chat> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      extendBodyBehindAppBar: true,
       backgroundColor: Color(0xffF4F0EA),
       appBar: AppBar(
-        backgroundColor: Colors.white,
+        titleSpacing: 2,
+        backgroundColor: Colors.transparent,
+        leading: IconButton(
+          onPressed: () {
+            Get.back();
+          },
+          icon: Icon(Icons.arrow_back, color: Colors.white, size: 25),
+        ),
 
         title: Row(
           children: [
@@ -59,482 +67,529 @@ class _ChatState extends State<Chat> {
               child: Text(widget.profileicon, style: TextStyle(fontSize: 25)),
             ),
             SizedBox(width: 10),
-            Text(widget.otherUserId),
+            Text(widget.otherUserId, style: TextStyle(color: Colors.white)),
           ],
         ),
         actions: [
           PopupMenuButton(
+            icon: Icon(Icons.more_vert, color: Colors.white, size: 30),
+            color: Colors.white,
             itemBuilder: (context) {
               return <PopupMenuEntry>[PopupMenuItem(child: Text("data"))];
             },
           ),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 5.0),
-              child: StreamBuilder(
-                stream: chat.showmessage(widget.myid, widget.otherUserId),
-                builder: (context, snapshot) {
-                  if (!snapshot.hasData) {
-                    return Center(child: Text("No Message"));
-                  }
-                  var data = snapshot.data!.docs;
-                  if (data.isEmpty) {
-                    return Center(child: Text("No Message"));
-                  }
-                  return ListView.builder(
-                    itemCount: data.length,
-                    itemBuilder: (context, index) {
-                      var msg = data[index];
-                      chat.timefind(data[index]['time']);
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage("assest/background.png"),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: Column(
+          children: [
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 5.0),
+                child: StreamBuilder(
+                  stream: chat.showmessage(widget.myid, widget.otherUserId),
+                  builder: (context, snapshot) {
+                    if (!snapshot.hasData) {
+                      return Center(
+                        child: Text(
+                          "No Message",
+                          style: TextStyle(color: Colors.white, fontSize: 20),
+                        ),
+                      );
+                    }
+                    var data = snapshot.data!.docs;
+                    if (data.isEmpty) {
+                      return Center(
+                        child: Text(
+                          "No Message",
+                          style: TextStyle(color: Colors.white, fontSize: 20),
+                        ),
+                      );
+                    }
+                    return ListView.builder(
+                      itemCount: data.length,
+                      itemBuilder: (context, index) {
+                        var msg = data[index];
+                        chat.timefind(data[index]['time']);
 
-                      bool isMe = msg['sender'] == widget.myid;
+                        bool isMe = msg['sender'] == widget.myid;
 
-                      int status = msg['status'] ?? 0;
+                        int status = msg['status'] ?? 0;
 
-                      if (msg['receiver'] == widget.myid && status != 2) {
-                        chat.seenmessage(
-                          msg.id,
-                          widget.myid,
-                          widget.otherUserId,
-                        );
-                      }
-                      return Row(
-                        mainAxisAlignment: isMe
-                            ? MainAxisAlignment.end
-                            : MainAxisAlignment.start,
-                        children: [
-                          Flexible(
-                            child: Container(
-                              padding: EdgeInsets.all(10),
-                              margin: EdgeInsets.symmetric(vertical: 5),
-                              constraints: BoxConstraints(
-                                maxWidth:
-                                    MediaQuery.of(context).size.width - 90,
-                              ),
-                              decoration: BoxDecoration(
-                                color: isMe ? Color(0xffD9FDD3) : Colors.white,
-                                borderRadius: BorderRadius.circular(10),
-                              ),
+                        if (msg['receiver'] == widget.myid && status != 2) {
+                          chat.seenmessage(
+                            msg.id,
+                            widget.myid,
+                            widget.otherUserId,
+                          );
+                        }
+                        return Row(
+                          mainAxisAlignment: isMe
+                              ? MainAxisAlignment.end
+                              : MainAxisAlignment.start,
+                          children: [
+                            Flexible(
+                              child: Container(
+                                padding: EdgeInsets.all(10),
+                                margin: EdgeInsets.symmetric(vertical: 5),
+                                constraints: BoxConstraints(
+                                  maxWidth:
+                                      MediaQuery.of(context).size.width - 90,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: isMe
+                                      ? Color(0xff9455F8)
+                                      : Colors.white,
+                                  borderRadius: BorderRadius.only(
+                                    topLeft: Radius.circular(10),
+                                    bottomLeft: Radius.circular(10),
+                                    topRight: Radius.circular(30),
+                                  ),
+                                ),
 
-                              // ...
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  data[index]['type'] == 'image'
-                                      ? InkWell(
-                                          onTap: () {
-                                            Get.to(
-                                              () => Chatimageshow(
-                                                imagepath:
-                                                    data[index]['message'],
-                                                imageid: isMe,
-                                                otherid: widget.otherUserId,
-                                              ),
-                                            );
-                                          },
-                                          // child: con(data[index]['message']),
-                                          child: Container(
-                                            height: 200,
-                                            width: 250,
-                                            decoration: BoxDecoration(
-                                              image: DecorationImage(
-                                                image: NetworkImage(
-                                                  data[index]['message'],
+                                // ...
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    data[index]['type'] == 'image'
+                                        ? InkWell(
+                                            onTap: () {
+                                              Get.to(
+                                                () => Chatimageshow(
+                                                  imagepath:
+                                                      data[index]['message'],
+                                                  imageid: isMe,
+                                                  otherid: widget.otherUserId,
                                                 ),
-                                                fit: BoxFit.cover,
+                                              );
+                                            },
+                                            // child: con(data[index]['message']),
+                                            child: Container(
+                                              height: 200,
+                                              width: 250,
+                                              decoration: BoxDecoration(
+                                                image: DecorationImage(
+                                                  image: NetworkImage(
+                                                    data[index]['message'],
+                                                  ),
+                                                  fit: BoxFit.cover,
+                                                ),
                                               ),
                                             ),
-                                          ),
-                                        )
-                                      : data[index]['type'] == 'contact'
-                                      ? InkWell(
-                                          onTap: () {
-                                            Get.to(
-                                              Contectview(
-                                                name: data[index]['message'],
-                                                phone: data[index]['Phone'],
-                                              ),
-                                            );
-                                          },
-                                          child: Column(
-                                            children: [
-                                              Row(
-                                                spacing: 10,
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  CircleAvatar(
-                                                    child: Text(
-                                                      data[index]['message']
-                                                          .toString()
-                                                          .split("")
-                                                          .first,
-                                                      style: TextStyle(
-                                                        fontSize: 20,
+                                          )
+                                        : data[index]['type'] == 'contact'
+                                        ? InkWell(
+                                            onTap: () {
+                                              Get.to(
+                                                Contectview(
+                                                  name: data[index]['message'],
+                                                  phone: data[index]['Phone'],
+                                                ),
+                                              );
+                                            },
+                                            child: Column(
+                                              children: [
+                                                Row(
+                                                  spacing: 10,
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    CircleAvatar(
+                                                      child: Text(
+                                                        data[index]['message']
+                                                            .toString()
+                                                            .split("")
+                                                            .first,
+                                                        style: TextStyle(
+                                                          fontSize: 20,
+                                                        ),
                                                       ),
                                                     ),
-                                                  ),
-                                                  Text(
-                                                    data[index]['message'],
-                                                    style: TextStyle(
-                                                      fontSize: 18,
-                                                      color: Color(0xff1B8554),
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                  ),
-                                                ],
-                                              ),
-
-                                              Text(
-                                                "View",
-                                                style: TextStyle(
-                                                  fontSize: 16,
-                                                  color: Color(0xff1B8554),
-                                                  fontWeight: FontWeight.w400,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        )
-                                      : data[index]['type'] == 'voice'
-                                      ? SizedBox(
-                                          width: 150,
-                                          child: Row(
-                                            children: [
-                                              Obx(
-                                                () => InkWell(
-                                                  onTap: () {
-                                                    voice.playAudio(
+                                                    Text(
                                                       data[index]['message'],
-                                                      index,
-                                                    );
-
-                                                    if (chat.playindes.value ==
-                                                        index) {
-                                                      chat.playpush.value =
-                                                          !chat.playpush.value;
-                                                    } else {
-                                                      // new item → previous stop
-                                                      chat.playindes.value =
-                                                          index;
-                                                      chat.playpush.value =
-                                                          true;
-                                                    }
-                                                  },
-                                                  child:
-                                                      chat.playindes.value ==
-                                                              index &&
-                                                          chat.playpush.value
-                                                      ? InkWell(
-                                                          onTap: () {
-                                                            voice.stopAudio();
-                                                            chat
-                                                                    .playpush
-                                                                    .value =
-                                                                false;
-                                                          },
-                                                          child: Icon(
-                                                            Icons.pause,
-                                                            size: 30,
-                                                          ),
-                                                        )
-                                                      : Icon(
-                                                          Icons.play_arrow,
-                                                          size: 30,
+                                                      style: TextStyle(
+                                                        fontSize: 18,
+                                                        color: Color(
+                                                          0xff1B8554,
                                                         ),
-                                                ),
-                                              ),
-
-                                              Expanded(
-                                                child: Column(
-                                                  children: [
-                                                    SizedBox(
-                                                      height: 20,
-                                                      child: Obx(() {
-                                                        if (voice
-                                                                .playingIndex
-                                                                .value !=
-                                                            index) {
-                                                          return Container(
-                                                            height: 20,
-                                                            width:
-                                                                MediaQuery.of(
-                                                                  context,
-                                                                ).size.width *
-                                                                .5,
-                                                            color: Colors
-                                                                .transparent, // ⭐ empty look when not playing
-                                                          );
-                                                        }
-
-                                                        return AudioFileWaveforms(
-                                                          size: Size(
-                                                            MediaQuery.of(
-                                                                  context,
-                                                                ).size.width *
-                                                                .5,
-                                                            60,
-                                                          ),
-                                                          playerController: voice
-                                                              .playerController,
-                                                          playerWaveStyle:
-                                                              PlayerWaveStyle(
-                                                                fixedWaveColor:
-                                                                    Colors
-                                                                        .grey
-                                                                        .shade400,
-                                                                liveWaveColor:
-                                                                    Colors.blue,
-                                                                spacing: 5,
-                                                                waveThickness:
-                                                                    3,
-                                                              ),
-                                                        );
-                                                      }),
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
                                                     ),
-                                                    SizedBox(height: 5),
-                                                    Obx(() {
-                                                      final total = Duration(
-                                                        milliseconds: voice
-                                                            .totalDuration
-                                                            .value,
-                                                      );
-                                                      final current = Duration(
-                                                        milliseconds: voice
-                                                            .currentDuration
-                                                            .value,
-                                                      );
-
-                                                      String t =
-                                                          "${total.inMinutes}:${(total.inSeconds % 60).toString().padLeft(2, '0')}";
-                                                      String c =
-                                                          "${current.inMinutes}:${(current.inSeconds % 60).toString().padLeft(2, '0')}";
-
-                                                      return Text(
-                                                        "$c / $t",
-                                                        style: TextStyle(
-                                                          fontSize: 11,
-                                                        ),
-                                                      );
-                                                    }),
                                                   ],
                                                 ),
+
+                                                Text(
+                                                  "View",
+                                                  style: TextStyle(
+                                                    fontSize: 16,
+                                                    color: Color(0xff1B8554),
+                                                    fontWeight: FontWeight.w400,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          )
+                                        : data[index]['type'] == 'voice'
+                                        ? SizedBox(
+                                            width: 150,
+                                            child: Row(
+                                              children: [
+                                                Obx(
+                                                  () => InkWell(
+                                                    onTap: () {
+                                                      voice.playAudio(
+                                                        data[index]['message'],
+                                                        index,
+                                                      );
+
+                                                      if (chat
+                                                              .playindes
+                                                              .value ==
+                                                          index) {
+                                                        chat.playpush.value =
+                                                            !chat
+                                                                .playpush
+                                                                .value;
+                                                      } else {
+                                                        // new item → previous stop
+                                                        chat.playindes.value =
+                                                            index;
+                                                        chat.playpush.value =
+                                                            true;
+                                                      }
+                                                    },
+                                                    child:
+                                                        chat.playindes.value ==
+                                                                index &&
+                                                            chat.playpush.value
+                                                        ? InkWell(
+                                                            onTap: () {
+                                                              voice.stopAudio();
+                                                              chat
+                                                                      .playpush
+                                                                      .value =
+                                                                  false;
+                                                            },
+                                                            child: Icon(
+                                                              Icons.pause,
+                                                              size: 30,
+                                                            ),
+                                                          )
+                                                        : Icon(
+                                                            Icons.play_arrow,
+                                                            size: 30,
+                                                          ),
+                                                  ),
+                                                ),
+
+                                                Expanded(
+                                                  child: Column(
+                                                    children: [
+                                                      SizedBox(
+                                                        height: 20,
+                                                        child: Obx(() {
+                                                          if (voice
+                                                                  .playingIndex
+                                                                  .value !=
+                                                              index) {
+                                                            return Container(
+                                                              height: 20,
+                                                              width:
+                                                                  MediaQuery.of(
+                                                                    context,
+                                                                  ).size.width *
+                                                                  .5,
+                                                              color: Colors
+                                                                  .transparent, // ⭐ empty look when not playing
+                                                            );
+                                                          }
+
+                                                          return AudioFileWaveforms(
+                                                            size: Size(
+                                                              MediaQuery.of(
+                                                                    context,
+                                                                  ).size.width *
+                                                                  .5,
+                                                              60,
+                                                            ),
+                                                            playerController: voice
+                                                                .playerController,
+                                                            playerWaveStyle:
+                                                                PlayerWaveStyle(
+                                                                  fixedWaveColor:
+                                                                      Colors
+                                                                          .grey
+                                                                          .shade400,
+                                                                  liveWaveColor:
+                                                                      Colors
+                                                                          .blue,
+                                                                  spacing: 5,
+                                                                  waveThickness:
+                                                                      3,
+                                                                ),
+                                                          );
+                                                        }),
+                                                      ),
+                                                      SizedBox(height: 5),
+                                                      Obx(() {
+                                                        final total = Duration(
+                                                          milliseconds: voice
+                                                              .totalDuration
+                                                              .value,
+                                                        );
+                                                        final current = Duration(
+                                                          milliseconds: voice
+                                                              .currentDuration
+                                                              .value,
+                                                        );
+
+                                                        String t =
+                                                            "${total.inMinutes}:${(total.inSeconds % 60).toString().padLeft(2, '0')}";
+                                                        String c =
+                                                            "${current.inMinutes}:${(current.inSeconds % 60).toString().padLeft(2, '0')}";
+
+                                                        return Text(
+                                                          "$c / $t",
+                                                          style: TextStyle(
+                                                            fontSize: 11,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ],
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          )
+                                        : data[index]['type'] == 'document'
+                                        ? InkWell(
+                                            onTap: () {
+                                              chat.launchInBrowserView(
+                                                Uri.parse(
+                                                  data[index]['message'],
+                                                ),
+                                              );
+                                            },
+                                            child: Container(height: 50),
+                                          )
+                                        : Flexible(
+                                            child: Text(
+                                              data[index]['message'],
+                                              style: TextStyle(
+                                                color: isMe
+                                                    ? Colors.white
+                                                    : Colors.black,
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.w500,
                                               ),
-                                            ],
-                                          ),
-                                        )
-                                      : data[index]['type'] == 'document'
-                                      ? InkWell(
-                                          onTap: () {
-                                            chat.launchInBrowserView(
-                                              Uri.parse(data[index]['message']),
-                                            );
-                                          },
-                                          child: Container(height: 50),
-                                        )
-                                      : Flexible(
-                                          child: Text(
-                                            data[index]['message'],
-                                            style: TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w500,
                                             ),
                                           ),
+                                    SizedBox(width: 5),
+                                    Padding(
+                                      padding: const EdgeInsets.only(top: 10.0),
+                                      child: Text(
+                                        chat.formattedTime.value.tr
+                                            .split(',')
+                                            .last,
+                                        style: TextStyle(
+                                          fontSize: 10,
+                                          color: isMe
+                                              ? Colors.white
+                                              : Colors.black,
                                         ),
-                                  SizedBox(width: 5),
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 10.0),
-                                    child: Text(
-                                      chat.formattedTime.value.tr
-                                          .split(',')
-                                          .last,
-                                      style: TextStyle(fontSize: 10),
-                                      textAlign: TextAlign.right,
+                                        textAlign: TextAlign.right,
+                                      ),
                                     ),
-                                  ),
-                                  if (isMe) tickIcon(status),
-                                ],
+                                    if (isMe) tickIcon(status),
+                                  ],
+                                ),
                               ),
                             ),
-                          ),
+                          ],
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 10),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: 10),
+                      height: 50,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(50),
+                        boxShadow: [
+                          BoxShadow(color: Colors.black12, blurRadius: 10),
                         ],
-                      );
-                    },
-                  );
-                },
-              ),
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 10),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
-                    height: 50,
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(50),
-                      boxShadow: [
-                        BoxShadow(color: Colors.black12, blurRadius: 10),
-                      ],
-                    ),
-                    child: Row(
-                      children: [
-                        InkWell(
-                          onTap: () {
-                            if (!getx.showEmoji.value) {
-                              FocusScope.of(context).unfocus();
-                            } else {
-                              focusNode.requestFocus();
-                            }
-                            setState(() {
-                              getx.showEmoji.value = !getx.showEmoji.value;
-                            });
-                          },
-                          child: Obx(
-                            () => chat.voice.value
-                                ? Icon(Icons.mic, color: Colors.red)
-                                : Icon(
-                                    getx.showEmoji.value
-                                        ? Icons.keyboard
-                                        : Icons.emoji_emotions_outlined,
-                                  ),
-                          ),
-                        ),
-                        SizedBox(width: 10),
-                        Expanded(
-                          child: Obx(
-                            () => chat.voice.value
-                                ? Container(
-                                    constraints: BoxConstraints(
-                                      minHeight: 50,
-                                      maxHeight: 80,
-                                    ),
-                                    child: AudioWaveforms(
-                                      recorderController:
-                                          voice.recorderController,
-                                      size: Size(
-                                        MediaQuery.of(context).size.width,
-                                        60,
-                                      ),
-                                      waveStyle: const WaveStyle(
-                                        waveColor: Colors.blue,
-                                        showMiddleLine: false,
-                                      ),
-                                    ),
-                                  )
-                                : TextFormField(
-                                    controller: sendsms,
-                                    focusNode: focusNode,
-
-                                    decoration: const InputDecoration(
-                                      hintText: "Message",
-                                      border: InputBorder.none,
-                                      contentPadding: EdgeInsets.symmetric(
-                                        horizontal: 10,
-                                        vertical: 8,
-                                      ),
-                                    ),
-                                    onChanged: (value) {
-                                      chat.chat.value = value.isNotEmpty;
-                                    },
-                                  ),
-                          ),
-                        ),
-                        chat.voice.value
-                            ? Text(TimeOfDay.now().format(context))
-                            : InkWell(
-                                onTap: () {
-                                  attechfile(
-                                    context,
-                                    widget.myid,
-                                    widget.otherUserId,
-                                  );
-                                },
-                                child: Icon(Icons.attach_file_outlined),
-                              ),
-                        SizedBox(width: 15),
-                        chat.voice.value
-                            ? Text("")
-                            : InkWell(
-                                onTap: () {
-                                  cameraopen(widget.myid, widget.otherUserId);
-                                },
-                                child: Icon(Icons.camera_alt_outlined),
-                              ),
-                      ],
-                    ),
-                  ),
-                ),
-                SizedBox(width: 10),
-                Obx(
-                  () => CircleAvatar(
-                    radius: 28,
-                    backgroundColor: Colors.green,
-                    child: chat.chat.value
-                        ? InkWell(
+                      ),
+                      child: Row(
+                        children: [
+                          InkWell(
                             onTap: () {
-                              chat.chatdata(
-                                widget.myid,
-                                widget.otherUserId,
-                                sendsms.text.toString(),
-                              );
-                              sendsms.clear();
-                              chat.chat.value = false;
-                              focusNode.requestFocus();
+                              if (!getx.showEmoji.value) {
+                                FocusScope.of(context).unfocus();
+                              } else {
+                                focusNode.requestFocus();
+                              }
+                              setState(() {
+                                getx.showEmoji.value = !getx.showEmoji.value;
+                              });
                             },
-                            child: Icon(
-                              Icons.send,
-                              color: Colors.white,
-                              size: 26,
-                            ),
-                          )
-                        : InkWell(
-                            onTapDown: (details) {
-                              chat.voice.value = true;
-                              voice.startRecord();
-                            },
-                            onTapUp: (details) async {
-                              chat.time?.cancel();
-
-                              chat.voice.value = false;
-
-                              voice.stopRecord(widget.myid, widget.otherUserId);
-                            },
-                            onTapCancel: () {
-                              chat.time?.cancel();
-                              chat.countvoice.value = 0;
-                              chat.voice.value = false;
-                            },
-                            child: Icon(
-                              Icons.mic,
-                              color: Colors.white,
-                              size: 26,
+                            child: Obx(
+                              () => chat.voice.value
+                                  ? Icon(Icons.mic, color: Colors.red)
+                                  : Icon(
+                                      getx.showEmoji.value
+                                          ? Icons.keyboard
+                                          : Icons.emoji_emotions_outlined,
+                                    ),
                             ),
                           ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+                          SizedBox(width: 10),
+                          Expanded(
+                            child: Obx(
+                              () => chat.voice.value
+                                  ? Container(
+                                      constraints: BoxConstraints(
+                                        minHeight: 50,
+                                        maxHeight: 80,
+                                      ),
+                                      child: AudioWaveforms(
+                                        recorderController:
+                                            voice.recorderController,
+                                        size: Size(
+                                          MediaQuery.of(context).size.width,
+                                          60,
+                                        ),
+                                        waveStyle: const WaveStyle(
+                                          waveColor: Colors.blue,
+                                          showMiddleLine: false,
+                                        ),
+                                      ),
+                                    )
+                                  : TextFormField(
+                                      controller: sendsms,
+                                      focusNode: focusNode,
 
-          if (getx.showEmoji.value)
-            SizedBox(
-              height: 280,
-              child: EmojiPicker(
-                onEmojiSelected: (category, emoji) {
-                  sendsms.text += emoji.emoji;
-                  chat.chat.value = true;
-                },
+                                      decoration: const InputDecoration(
+                                        hintText: "Message",
+                                        border: InputBorder.none,
+                                        contentPadding: EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 8,
+                                        ),
+                                      ),
+                                      onChanged: (value) {
+                                        chat.chat.value = value.isNotEmpty;
+                                      },
+                                    ),
+                            ),
+                          ),
+                          chat.voice.value
+                              ? Text(TimeOfDay.now().format(context))
+                              : InkWell(
+                                  onTap: () {
+                                    attechfile(
+                                      context,
+                                      widget.myid,
+                                      widget.otherUserId,
+                                    );
+                                  },
+                                  child: Icon(Icons.attach_file_outlined),
+                                ),
+                          SizedBox(width: 15),
+                          chat.voice.value
+                              ? Text("")
+                              : InkWell(
+                                  onTap: () {
+                                    cameraopen(widget.myid, widget.otherUserId);
+                                  },
+                                  child: Icon(Icons.camera_alt_outlined),
+                                ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: 10),
+                  Obx(
+                    () => CircleAvatar(
+                      radius: 28,
+                      backgroundImage: AssetImage("assest/background.png"),
+                      child: chat.chat.value
+                          ? InkWell(
+                              onTap: () {
+                                chat.chatdata(
+                                  widget.myid,
+                                  widget.otherUserId,
+                                  sendsms.text.toString(),
+                                );
+                                sendsms.clear();
+                                chat.chat.value = false;
+                                focusNode.requestFocus();
+                              },
+                              child: Icon(
+                                Icons.send,
+                                color: Colors.white,
+                                size: 26,
+                              ),
+                            )
+                          : InkWell(
+                              onTapDown: (details) {
+                                chat.voice.value = true;
+                                voice.startRecord();
+                              },
+                              onTapUp: (details) async {
+                                chat.time?.cancel();
+
+                                chat.voice.value = false;
+
+                                voice.stopRecord(
+                                  widget.myid,
+                                  widget.otherUserId,
+                                );
+                              },
+                              onTapCancel: () {
+                                chat.time?.cancel();
+                                chat.countvoice.value = 0;
+                                chat.voice.value = false;
+                              },
+                              child: Icon(
+                                Icons.mic,
+                                color: Colors.white,
+                                size: 26,
+                              ),
+                            ),
+                    ),
+                  ),
+                ],
               ),
             ),
-        ],
+
+            if (getx.showEmoji.value)
+              SizedBox(
+                height: 280,
+                child: EmojiPicker(
+                  onEmojiSelected: (category, emoji) {
+                    sendsms.text += emoji.emoji;
+                    chat.chat.value = true;
+                  },
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }
@@ -683,7 +738,7 @@ Widget tickIcon(int status) {
   } else {
     return Padding(
       padding: const EdgeInsets.only(left: 5, top: 8),
-      child: Icon(Icons.done_all, size: 18, color: Colors.blue),
+      child: Icon(Icons.done_all, size: 18, color: Colors.white),
     );
   }
 }

@@ -176,8 +176,12 @@ class _LoginState extends State<Login> {
                                       ),
                                       validator: (value) {
                                         if (value == null || value.isEmpty) {
-                                          return "Enter Userneame";
+                                          return "Enter Phone Nuber";
                                         }
+                                        if (value.length != 10) {
+                                          return "Enter current Phone Nuber";
+                                        }
+
                                         return null;
                                       },
                                     ),

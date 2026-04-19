@@ -20,7 +20,6 @@ class _SplashScreenState extends State<SplashScreen>
     //   Get.off(() => getx.privay.value ? Navigationpage() : Login());
     //   timer.cancel();
     // });
-
     Future.delayed(Duration(seconds: 3), () {
       Get.off(() => getx.privay.value ? Navigationpage() : Login());
     });
@@ -30,45 +29,13 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
+        // Full screen width and height
+        width: double.infinity,
+        height: double.infinity,
         decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Color.fromARGB(255, 34, 231, 106),
-              Color.fromARGB(255, 21, 129, 102),
-            ],
-            begin: Alignment.topRight,
-            end: Alignment.bottomLeft,
-          ),
-        ),
-        child: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Logo
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: Image.asset(
-                  'assest/Alap.png',
-                  width: 170,
-                  fit: BoxFit.cover,
-                ),
-              ),
-
-              SizedBox(height: 20),
-
-              // Text
-              Text(
-                "Alap",
-                style: TextStyle(
-                  color: Colors.white,
-                  fontSize: 50,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.5,
-                ),
-              ),
-            ],
+          image: DecorationImage(
+            image: AssetImage("assest/image.png"),
+            fit: BoxFit.cover,
           ),
         ),
       ),
