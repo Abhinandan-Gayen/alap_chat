@@ -8,26 +8,18 @@ class AlapProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      body: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assest/background.png"),
-            fit: BoxFit.cover,
-          ),
-        ),
-        child: SafeArea(
-          child: Column(
-            children: [
-              _buildAppBar(),
+      body: SafeArea(
+        child: Column(
+          children: [
+            _buildAppBar(),
 
-              _buildProfileHeader(),
-              const SizedBox(height: 20),
-              _buildMenuOptions(),
+            _buildProfileHeader(),
+            const SizedBox(height: 20),
+            _buildMenuOptions(),
 
-              _buildLogOutButton(),
-              const SizedBox(height: 20),
-            ],
-          ),
+            _buildLogOutButton(),
+            const SizedBox(height: 20),
+          ],
         ),
       ),
     );
@@ -50,10 +42,10 @@ class AlapProfileScreen extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
               SizedBox(width: 8),
-              Text("Alap", style: TextStyle(color: Colors.white, fontSize: 30)),
+              Text("Alap", style: TextStyle(fontSize: 30)),
             ],
           ),
-          const Icon(CupertinoIcons.settings_solid, color: Colors.white),
+          const Icon(CupertinoIcons.settings_solid),
         ],
       ),
     );
@@ -72,16 +64,9 @@ class AlapProfileScreen extends StatelessWidget {
         const SizedBox(height: 15),
         const Text(
           'John Doe',
-          style: TextStyle(
-            color: Colors.white,
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-          ),
+          style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
         ),
-        const Text(
-          '@johndoe',
-          style: TextStyle(color: Colors.white70, fontSize: 16),
-        ),
+        const Text('@johndoe', style: TextStyle(fontSize: 16)),
         const SizedBox(height: 10),
         const Text(
           'Great to be here!',

@@ -41,105 +41,120 @@ class _ChatprofileState extends State<Chatprofile> {
   Widget build(BuildContext context) {
     final FirebaseFirestore _firestore = FirebaseFirestore.instance;
     return Scaffold(
-      body: Container(
-        padding: EdgeInsets.only(top: 30),
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage("assest/background.png"),
-            fit: BoxFit.cover,
-          ),
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        leading: IconButton(
+          onPressed: () {
+            Get.back();
+          },
+          icon: Icon(Icons.arrow_back),
         ),
+        title: Text("New Chat"),
+      ),
+      body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 10.0),
           child: Column(
             children: [
-              Row(
-                spacing: 5,
-                children: [
-                  IconButton(
-                    onPressed: () {
-                      Get.back();
-                    },
-                    icon: Icon(Icons.arrow_back, color: Colors.white, size: 35),
+              TextFormField(
+                decoration: InputDecoration(
+                  fillColor: const Color.fromARGB(254, 215, 212, 212),
+                  filled: true,
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: "Search",
+
+                  // 1. Default Border (Sob khetre kaj korbe)
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(
+                      20,
+                    ), // Ekhane radius set korun
+                    borderSide: BorderSide
+                        .none, // Border line thakbe na, shudhu shape thakbe
                   ),
-                  Text(
-                    "New Chat",
-                    style: TextStyle(color: Colors.white, fontSize: 25),
+
+                  // 2. Enabled Border (Jokhon box-ti select kora thakbe na)
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: const BorderSide(
+                      color: Color.fromARGB(254, 215, 212, 212),
+                      width: 1,
+                    ),
                   ),
-                ],
+
+                  // 3. Focused Border (Jokhon user search box-e click korbe)
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(20),
+                    borderSide: const BorderSide(
+                      color: Color.fromARGB(254, 215, 212, 212),
+                      width: 2,
+                    ), // Click korle color change hobe
+                  ),
+
+                  errorBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(10),
+                    borderSide: const BorderSide(color: Colors.red, width: 1),
+                  ),
+                ),
               ),
-              // Container(
-              //   margin: EdgeInsets.only(top: 10),
-              //   padding: EdgeInsets.symmetric(horizontal: 10),
-              //   height: 50,
-              //   decoration: BoxDecoration(
-              //     color: const Color.fromARGB(254, 215, 212, 212),
-              //     borderRadius: BorderRadius.circular(20),
-              //   ),
-              //   child: Row(
-              //     spacing: 8,
-              //     children: [
-              //       Icon(Icons.search),
-              //       Text("Search", style: TextStyle(fontSize: 18)),
-              //     ],
-              //   ),
-              // ),
-              TextFormField(),
-              Expanded(
-                child: StreamBuilder<QuerySnapshot>(
-                  stream: _firestore.collection('users').snapshots(),
-                  builder: (context, snapshot) {
-                    if (!snapshot.hasData) {
-                      return Center(child: CircularProgressIndicator());
-                    }
-                    final users = snapshot.data!.docs
-                        .where((doc) => doc['uid'] != getx.username.value)
-                        .toList();
+              Padding(
+                padding: const EdgeInsets.only(top: 10.0),
+                child: Padding(
+                  padding: const EdgeInsets.only(top: 10.0),
+                  child: StreamBuilder<QuerySnapshot>(
+                    stream: _firestore.collection('users').snapshots(),
+                    builder: (context, snapshot) {
+                      if (!snapshot.hasData) {
+                        return Center(child: CircularProgressIndicator());
+                      }
+                      final users = snapshot.data!.docs
+                          .where((doc) => doc['uid'] != getx.username.value)
+                          .toList();
 
-                    return ListView.builder(
-                      padding: EdgeInsets.only(top: 10),
-                      shrinkWrap: true,
-                      itemCount: users.length,
-                      itemBuilder: (context, index) {
-                        final user = users[index];
+                      return ListView.builder(
+                        shrinkWrap: true,
+                        itemCount: users.length,
+                        itemBuilder: (context, index) {
+                          final user = users[index];
 
-                        return InkWell(
-                          onTap: () {
-                            Get.off(
-                              Chat(
-                                profileicon: user['uid'][0],
-                                myid: getx.username.value,
-                                otherUserId: user['uid'],
+                          return InkWell(
+                            onTap: () {
+                              Get.off(
+                                Chat(
+                                  profileicon: user['uid'][0],
+                                  myid: getx.username.value,
+                                  otherUserId: user['uid'],
+                                ),
+                              );
+                            },
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 5.0,
                               ),
-                            );
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5.0),
-                            child: Row(
-                              children: [
-                                CircleAvatar(
-                                  radius: 25,
-                                  child: Text(
-                                    user['uid'][0],
-                                    style: TextStyle(fontSize: 25),
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 25,
+                                    child: Text(
+                                      user['uid'][0],
+                                      style: TextStyle(fontSize: 25),
+                                    ),
                                   ),
-                                ),
-                                SizedBox(width: 10),
-                                Text(
-                                  user['uid'],
-                                  style: TextStyle(
-                                    fontSize: 18,
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white,
+                                  SizedBox(width: 10),
+                                  Text(
+                                    user['uid'],
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                    );
-                  },
+                          );
+                        },
+                      );
+                    },
+                  ),
                 ),
               ),
             ],

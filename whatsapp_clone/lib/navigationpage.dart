@@ -42,18 +42,13 @@ class _NavigationpageState extends State<Navigationpage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBody: true,
       backgroundColor: Colors.white,
       body: pages[index],
 
       bottomNavigationBar: Container(
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: const BoxDecoration(
-          // image: DecorationImage(
-          //   image: AssetImage("assest/background.png"),
-          //   fit: BoxFit.cover,
-          // ),
-          color: Colors.transparent,
+          color: Colors.white,
 
           boxShadow: [BoxShadow(color: Colors.black12, blurRadius: 8)],
         ),
@@ -100,7 +95,7 @@ class _NavigationpageState extends State<Navigationpage> {
             style: TextStyle(
               fontSize: 12,
               fontWeight: isSelected ? FontWeight.w600 : FontWeight.normal,
-              color: isSelected ? Colors.white : Colors.grey,
+              color: isSelected ? Colors.black : Colors.grey,
             ),
           ),
         ],
