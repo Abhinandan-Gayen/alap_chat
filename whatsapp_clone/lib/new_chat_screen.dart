@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:traychat/chat.dart';
+import 'package:traychat/chat_room_screen.dart';
 // Path gulo tomar project onujayi thik kore nio
 import 'package:traychat/controller/new_chat_controller.dart'; 
 
@@ -81,7 +81,7 @@ class NewChatScreen extends StatelessWidget {
                         contentPadding: EdgeInsets.zero,
                         onTap: () {
                           Get.off(
-                            Chat(
+                            ChatRoomScreen(
                               profileicon: displayName[0].toUpperCase(),
                               myid: controller.currentUsername.value,
                               otherUserId: user['uid'],

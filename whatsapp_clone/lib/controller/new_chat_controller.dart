@@ -36,8 +36,17 @@ class NewChatController extends GetxController {
     }
   }
 
+  String _getLast10Digits(String phone) {
+    String digitsOnly = phone.replaceAll(RegExp(r'\D'), '');
+    if (digitsOnly.length > 10) {
+      return digitsOnly.substring(digitsOnly.length - 10);
+    }
+    return digitsOnly;
+  }
+
   Future<void> fetchContactsAndMatch() async {
     isLoading.value = true;
+    await Future.delayed(const Duration(milliseconds: 100));
 
     if (await Permission.contacts.request().isGranted) {
       try {
@@ -45,41 +54,33 @@ class NewChatController extends GetxController {
           withProperties: true,
         );
         QuerySnapshot userSnapshot = await _firestore.collection('users').get();
-        List<QueryDocumentSnapshot> dbUsers = userSnapshot.docs;
 
         List<Map<String, dynamic>> tempRegistered = [];
         List<Contact> tempUnregistered = [];
 
-        String getLast10Digits(String phone) {
-          String digitsOnly = phone.replaceAll(RegExp(r'\D'), '');
+        Map<String, Map<String, dynamic>> dbUsersMap = {};
 
-          if (digitsOnly.length > 10) {
-            return digitsOnly.substring(digitsOnly.length - 10);
+        for (var doc in userSnapshot.docs) {
+          Map<String, dynamic> userData = doc.data() as Map<String, dynamic>;
+          String dbPhone = _getLast10Digits(
+            userData['phone']?.toString() ?? '',
+          );
+
+          if (dbPhone.isNotEmpty && userData['uid'] != currentUsername.value) {
+            dbUsersMap[dbPhone] = userData;
           }
-          return digitsOnly;
         }
 
         for (var contact in contacts) {
           if (contact.phones.isNotEmpty) {
-            String contactPhone = getLast10Digits(contact.phones.first.number);
+            String contactPhone = _getLast10Digits(contact.phones.first.number);
 
-            bool isRegistered = false;
-
-            for (var doc in dbUsers) {
-              String dbPhone = getLast10Digits(doc['phone']?.toString() ?? '');
-
-              if (dbPhone == contactPhone &&
-                  doc['uid'] != currentUsername.value) {
-                tempRegistered.add({
-                  'contactName': contact.displayName,
-                  'userData': doc.data(),
-                });
-                isRegistered = true;
-                break;
-              }
-            }
-
-            if (!isRegistered) {
+            if (dbUsersMap.containsKey(contactPhone)) {
+              tempRegistered.add({
+                'contactName': contact.displayName,
+                'userData': dbUsersMap[contactPhone],
+              });
+            } else {
               tempUnregistered.add(contact);
             }
           }

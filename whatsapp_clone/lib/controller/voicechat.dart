@@ -7,7 +7,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
-import 'package:traychat/chat.dart';
+import 'package:traychat/chat_room_screen.dart';
 
 class Voicechat extends GetxController {
   late RecorderController recorderController;

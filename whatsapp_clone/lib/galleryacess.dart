@@ -4,7 +4,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:traychat/controller/chatcontroller.dart';
+import 'package:traychat/controller/chat_room_controller.dart';
 import 'package:traychat/controller/singincontroler.dart';
 
 class GalleryPickerPage extends StatefulWidget {

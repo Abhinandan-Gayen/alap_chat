@@ -1,15 +1,11 @@
-import 'dart:convert';
-import 'dart:developer';
 import 'dart:io';
-import 'dart:typed_data';
 import 'package:audio_waveforms/audio_waveforms.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:traychat/chatimageshow.dart';
-import 'package:traychat/new_chat_screen.dart';
-import 'package:traychat/controller/chatcontroller.dart';
+import 'package:traychat/controller/chat_room_controller.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:emoji_picker_flutter/emoji_picker_flutter.dart';
 import 'package:traychat/controller/voicechat.dart';
@@ -19,11 +15,11 @@ import 'package:traychat/screen/location/ui/location.dart';
 import 'package:traychat/screen/viewmessagecontact/ui/contectview.dart';
 import 'package:traychat/signup.dart';
 
-class Chat extends StatefulWidget {
+class ChatRoomScreen extends StatefulWidget {
   final String myid;
   final String otherUserId;
   final String profileicon;
-  const Chat({
+  const ChatRoomScreen({
     super.key,
     required this.myid,
     required this.otherUserId,
@@ -31,12 +27,12 @@ class Chat extends StatefulWidget {
   });
 
   @override
-  State<Chat> createState() => _ChatState();
+  State<ChatRoomScreen> createState() => _ChatRoomScreenState();
 }
 
 Chatcontroller chat = Get.put(Chatcontroller());
 
-class _ChatState extends State<Chat> {
+class _ChatRoomScreenState extends State<ChatRoomScreen> {
   Getx getx = Get.find<Getx>();
   Voicechat voice = Get.put(Voicechat());
 

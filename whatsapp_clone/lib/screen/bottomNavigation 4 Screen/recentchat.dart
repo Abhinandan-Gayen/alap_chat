@@ -4,9 +4,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:traychat/chat.dart';
+import 'package:traychat/chat_room_screen.dart';
 import 'package:traychat/new_chat_screen.dart';
-import 'package:traychat/controller/chatcontroller.dart';
+import 'package:traychat/controller/chat_room_controller.dart';
 import 'package:traychat/login.dart';
 import 'package:traychat/screen/setting/ui/setting.dart';
 
@@ -172,7 +172,7 @@ class _HomeAllChatScreenState extends State<HomeAllChatScreen> {
                         return InkWell(
                           onTap: () {
                             Get.to(
-                              () => Chat(
+                              () => ChatRoomScreen(
                                 profileicon: finaldata[0],
                                 myid: getx.username.value,
                                 otherUserId: finaldata,
