@@ -11,6 +11,7 @@ class VideoApp extends StatefulWidget {
   const VideoApp({super.key, required this.item, required this.name});
 
   @override
+  // ignore: library_private_types_in_public_api
   _VideoAppState createState() => _VideoAppState();
 }
 
