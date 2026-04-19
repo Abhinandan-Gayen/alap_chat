@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:developer';
+import 'dart:ffi';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:file_picker/file_picker.dart';
@@ -324,8 +325,6 @@ class Chatcontroller extends GetxController {
     }
   }
 
- 
-
   RxString date = "".obs;
   //today find
   void todayfind() {
@@ -339,5 +338,12 @@ class Chatcontroller extends GetxController {
     String ampm = dt.hour >= 12 ? "PM" : "AM";
 
     return "$hour:${dt.minute.toString().padLeft(2, '0')} $ampm";
+  }
+
+  RxString searchvalue = "".obs;
+
+  void search(String text) {
+    searchvalue.value = text;
+    
   }
 }
