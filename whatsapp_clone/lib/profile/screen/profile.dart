@@ -7,12 +7,31 @@ class AlapProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      extendBodyBehindAppBar: true,
+      // extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: Row(
+          children: [
+            Image.asset(
+              "assest/applogo1.png",
+              width: 50,
+              height: 50,
+              fit: BoxFit.cover,
+            ),
+            SizedBox(width: 5),
+            Text("Alap", style: TextStyle(fontSize: 25)),
+          ],
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 10.0),
+            child: Icon(CupertinoIcons.settings_solid),
+          ),
+        ],
+      ),
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
-
+            // _buildAppBar(),
             _buildProfileHeader(),
             const SizedBox(height: 20),
             _buildMenuOptions(),
@@ -21,32 +40,6 @@ class AlapProfileScreen extends StatelessWidget {
             const SizedBox(height: 20),
           ],
         ),
-      ),
-    );
-  }
-
-  Widget _buildAppBar() {
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-        children: [
-          SizedBox(width: 0), // Balancer for the gear icon
-          Row(
-            children: [
-              Image.asset(
-                "assest/applogo.png",
-                width: 50,
-                height: 60,
-                fit: BoxFit.cover,
-              ),
-              SizedBox(width: 8),
-              Text("Alap", style: TextStyle(fontSize: 30)),
-            ],
-          ),
-          const Icon(CupertinoIcons.settings_solid),
-        ],
       ),
     );
   }

@@ -30,12 +30,12 @@ class _RecentchatState extends State<Recentchat> {
         title: Row(
           children: [
             Image.asset(
-              "assest/applogo.png",
+              "assest/applogo1.png",
               width: 50,
               height: 50,
               fit: BoxFit.cover,
             ),
-            Text("ALAP"),
+            Text("Alap"),
           ],
         ),
         actions: [
@@ -66,9 +66,6 @@ class _RecentchatState extends State<Recentchat> {
         child: Column(
           spacing: 10,
           children: [
-            Row(
-              children: [Text("Recent Chat", style: TextStyle(fontSize: 20))],
-            ),
             Row(
               spacing: 8,
               children: [
@@ -118,6 +115,9 @@ class _RecentchatState extends State<Recentchat> {
                   ),
                 ),
               ],
+            ),
+            Row(
+              children: [Text("Recent Chat", style: TextStyle(fontSize: 20))],
             ),
 
             Expanded(
@@ -169,7 +169,6 @@ class _RecentchatState extends State<Recentchat> {
                             finaldata,
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
-
                               fontSize: 20,
                             ),
                           ),
