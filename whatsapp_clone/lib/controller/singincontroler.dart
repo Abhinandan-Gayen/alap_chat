@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:traychat/navigationpage.dart';
+import 'package:traychat/screen/widget/custombottomNavigationBar.dart';
 import 'package:traychat/signup.dart';
 
 class Getx extends GetxController {

@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:traychat/chatprofile.dart';
 import 'package:traychat/controller/singincontroler.dart';
-import 'package:traychat/navigationpage.dart';
+import 'package:traychat/screen/widget/custombottomNavigationBar.dart';
 import 'package:traychat/recentchat.dart';
 
 Getx getx = Get.find<Getx>();

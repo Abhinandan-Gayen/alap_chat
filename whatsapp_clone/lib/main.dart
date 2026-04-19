@@ -8,7 +8,7 @@ import 'package:traychat/chatprofile.dart';
 import 'package:traychat/controller/singincontroler.dart';
 import 'package:traychat/firebase_options.dart';
 import 'package:traychat/login.dart' hide getx;
-import 'package:traychat/navigationpage.dart';
+import 'package:traychat/screen/widget/custombottomNavigationBar.dart';
 import 'package:traychat/splachscreen/screeen/screen.dart';
 import 'package:traychat/test.dart';
 
